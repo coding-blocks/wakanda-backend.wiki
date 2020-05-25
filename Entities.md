@@ -11,20 +11,21 @@ Fields marked `!` are required
 - `grad_year!` (year of graduating, expected)
 - `superheroId` : ref: [Superhero](#Superhero)
 - `shieldAgentId`: ref: [SHIELD Agent](#shield-agent)
-- `handlerId`: ref: [User](#user), if user A reports to user B, then B is handler of A
+
 
 
 ### Superhero
 - `id!` superhero id (eg, superhero id 10 means CBCA010)
 - `ref_code!` 
 - `level` enum(inductee, soldier, avenger)
-
+- `handlerId`: ref: [SHIELD Agent](#shield-agent) agent to whom to report
 
 ### SHIELD Agent
 - `id!` autogen pk 
 - `official_email!`
 - `contact_no!`
 - `clearance_level` enum(director, commander, agent)
+- `managerId`: ref: [SHIELD Agent](#shield-agent) agent to whom to report
 
 ### Mission
 - `id` pk 
